@@ -1,0 +1,750 @@
+/* =========================================================================
+   Somatopia — 7-Day Body Journal — STYLESHEET
+   =========================================================================
+   구성
+   1. 테마 변수 (색상 / 페이지 크기)
+   2. 리셋 & 기본 타이포그래피
+   3. 화면 전용 툴바 (인쇄에는 나오지 않음)
+   4. 페이지 공통 규격 (.page)
+   5. 표지 / 사용법 페이지
+   6. Day 페이지 4개 영역 — Body Check / Today's Practice /
+      Today's Reflection / One Philosophy
+   7. 마무리 페이지
+   8. 모바일 화면 대응 (미리보기 축소)
+   9. 인쇄(@media print) 규칙 — GoodNotes용 PDF 저장 시 이 규칙이 적용됩니다.
+   ========================================================================= */
+
+/* -------------------------------------------------------------------------
+   1. 테마 변수
+   -------------------------------------------------------------------------
+   페이지 크기를 A4 ↔ A5로 바꾸려면 아래 두 곳을 "함께" 수정하세요.
+     (1) 이 :root 블록의 --page-width / --page-height
+     (2) 맨 아래 @media print 안의 @page { size: ... }
+   A4 세로 : 210mm x 297mm  (기본값 — 필기 공간이 넓어 태블릿/인쇄에 유리)
+   A5 세로 : 148mm x 210mm  (더 작고 아담한 저널을 원할 때)
+   ------------------------------------------------------------------------- */
+:root {
+  /* 페이지 규격 — A4 기본값 */
+  --page-width: 210mm;
+  --page-height: 297mm;
+  --page-padding: 14mm;
+
+  /* Somatopia 브랜드 팔레트 (site의 style.css와 동일 계열) */
+  --warm-white: #fbf8f1;
+  --paper: #fffdf8;
+  --soft-beige: #eadfce;
+  --forest-green: #2f4a3a;
+  --moss: #6f8567;
+  --muted-brown: #8a705c;
+  --text-dark: #263026;
+  --text-soft: #57614f;
+  --line-color: rgba(47, 74, 58, 0.28);
+  --hairline: rgba(47, 74, 58, 0.14);
+
+  --font-serif: Georgia, "Nanum Myeongjo", "Noto Serif KR", "Times New Roman", serif;
+  --font-sans: "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", Arial, sans-serif;
+}
+
+/* -------------------------------------------------------------------------
+   2. 리셋 & 기본 타이포그래피
+   ------------------------------------------------------------------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  background: #d9d4c6;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-serif);
+  color: var(--text-dark);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page p,
+.page li {
+  font-family: var(--font-serif);
+}
+
+/* -------------------------------------------------------------------------
+   3. 화면 전용 툴바 — 인쇄 시 display:none 처리됨
+   ------------------------------------------------------------------------- */
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 14px 20px;
+  background: rgba(251, 248, 241, 0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--hairline);
+  font-family: var(--font-sans);
+}
+
+.toolbar .toolbar-title {
+  font-weight: bold;
+  color: var(--forest-green);
+  margin-right: 8px;
+  white-space: nowrap;
+}
+
+.toolbar nav {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  flex: 1;
+}
+
+.toolbar nav a {
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  color: var(--text-soft);
+  text-decoration: none;
+  border: 1px solid var(--hairline);
+  white-space: nowrap;
+}
+
+.toolbar nav a:hover {
+  background: var(--soft-beige);
+  color: var(--forest-green);
+}
+
+.toolbar .print-btn {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: none;
+  background: var(--forest-green);
+  color: #fff;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.toolbar .print-btn:hover {
+  opacity: 0.9;
+}
+
+/* -------------------------------------------------------------------------
+   4. 페이지 공통 규격
+   ------------------------------------------------------------------------- */
+.page-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  padding: 32px 16px 80px;
+}
+
+.page {
+  position: relative;
+  width: var(--page-width);
+  height: var(--page-height);
+  min-height: var(--page-height);
+  background: var(--paper);
+  box-shadow: 0 18px 45px rgba(38, 48, 38, 0.22);
+  overflow: hidden;
+  flex-shrink: 0;
+  scroll-margin-top: 70px;
+}
+
+.page-inner {
+  height: 100%;
+  padding: var(--page-padding);
+  display: flex;
+  flex-direction: column;
+}
+
+.page-footer {
+  margin-top: auto;
+  padding-top: 5mm;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: var(--font-sans);
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted-brown);
+}
+
+/* -------------------------------------------------------------------------
+   5. 표지 / 사용법 페이지
+   ------------------------------------------------------------------------- */
+.cover-page .page-inner {
+  justify-content: space-between;
+  background:
+    radial-gradient(circle at 85% 12%, rgba(111, 133, 103, 0.16), transparent 40%),
+    radial-gradient(circle at 8% 90%, rgba(138, 112, 92, 0.14), transparent 42%);
+}
+
+.cover-top .eyebrow {
+  font-family: var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 11px;
+  color: var(--muted-brown);
+  margin-bottom: 10mm;
+}
+
+.cover-mark {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  letter-spacing: 2px;
+  color: var(--forest-green);
+}
+
+.cover-middle {
+  text-align: center;
+}
+
+.cover-middle h1 {
+  font-size: clamp(34px, 6vw, 52px);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--forest-green);
+  margin-bottom: 14px;
+}
+
+.cover-middle .cover-en {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--moss);
+  margin-bottom: 20px;
+}
+
+.cover-middle .cover-sub {
+  font-size: 15px;
+  color: var(--text-soft);
+  max-width: 90mm;
+  margin: 0 auto;
+}
+
+.cover-divider {
+  width: 40px;
+  height: 1px;
+  background: var(--line-color);
+  margin: 22px auto;
+}
+
+.cover-bottom {
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: var(--muted-brown);
+}
+
+.howto-page h2 {
+  font-size: 24px;
+  font-weight: 400;
+  color: var(--forest-green);
+  margin-bottom: 6mm;
+}
+
+.howto-page .eyebrow {
+  font-family: var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 11px;
+  color: var(--muted-brown);
+  margin-bottom: 4mm;
+}
+
+.howto-intro {
+  color: var(--text-soft);
+  margin-bottom: 10mm;
+  max-width: 150mm;
+}
+
+.howto-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6mm;
+  margin-bottom: 10mm;
+}
+
+.howto-card {
+  border: 1px solid var(--hairline);
+  border-radius: 4mm;
+  padding: 6mm;
+  background: var(--warm-white);
+}
+
+.howto-card .howto-num {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: var(--moss);
+  margin-bottom: 3mm;
+}
+
+.howto-card h3 {
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--forest-green);
+  margin-bottom: 2mm;
+}
+
+.howto-card p {
+  font-size: 12px;
+  color: var(--text-soft);
+}
+
+.howto-note {
+  border-top: 1px solid var(--hairline);
+  padding-top: 6mm;
+  font-size: 12px;
+  color: var(--text-soft);
+}
+
+.howto-note strong {
+  color: var(--forest-green);
+}
+
+/* -------------------------------------------------------------------------
+   6. Day 페이지
+   ------------------------------------------------------------------------- */
+.day-page .page-inner {
+  gap: 6mm;
+}
+
+.day-header {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding-bottom: 4mm;
+  border-bottom: 1px solid var(--hairline);
+  margin-bottom: 2mm;
+}
+
+.day-header .day-number-bg {
+  position: absolute;
+  right: -2mm;
+  top: -14mm;
+  font-family: var(--font-sans);
+  font-size: 46mm;
+  font-weight: 700;
+  color: var(--soft-beige);
+  opacity: 0.55;
+  z-index: 0;
+  line-height: 1;
+  user-select: none;
+}
+
+.day-header .day-label {
+  position: relative;
+  z-index: 1;
+}
+
+.day-header .day-label .day-eyebrow {
+  font-family: var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 10px;
+  color: var(--muted-brown);
+  margin-bottom: 2mm;
+}
+
+.day-header .day-label h2 {
+  font-size: 26px;
+  font-weight: 400;
+  color: var(--forest-green);
+}
+
+.day-header .day-label h2 .theme-en {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: var(--moss);
+  margin-left: 8px;
+}
+
+.day-header .day-date {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  color: var(--muted-brown);
+  white-space: nowrap;
+}
+
+.section-title {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-family: var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-size: 10.5px;
+  color: var(--forest-green);
+  margin-bottom: 3mm;
+}
+
+.section-title .section-index {
+  color: var(--moss);
+}
+
+.section-block {
+  padding-bottom: 3mm;
+  margin-bottom: 3mm;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.section-block:last-of-type {
+  border-bottom: none;
+}
+
+/* --- 1) Body Check --------------------------------------------------- */
+.bodycheck-prompt {
+  font-size: 12.5px;
+  color: var(--text-soft);
+  margin-bottom: 4mm;
+}
+
+.bodycheck-areas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3mm 6mm;
+  margin-bottom: 5mm;
+}
+
+.bodycheck-area {
+  display: flex;
+  align-items: center;
+  gap: 2.5mm;
+  font-size: 12px;
+  color: var(--text-dark);
+}
+
+.checkbox {
+  width: 3.6mm;
+  height: 3.6mm;
+  border: 1px solid var(--line-color);
+  border-radius: 0.8mm;
+  flex-shrink: 0;
+}
+
+.bodycheck-scales {
+  display: flex;
+  flex-direction: column;
+  gap: 3mm;
+  margin-bottom: 5mm;
+}
+
+.scale-row {
+  display: flex;
+  align-items: center;
+  gap: 3mm;
+}
+
+.scale-row .scale-label {
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  color: var(--muted-brown);
+  width: 24mm;
+  flex-shrink: 0;
+}
+
+.scale-row .scale-low,
+.scale-row .scale-high {
+  font-family: var(--font-sans);
+  font-size: 9px;
+  color: var(--muted-brown);
+}
+
+.scale-dots {
+  display: flex;
+  gap: 2.5mm;
+}
+
+.scale-dot {
+  width: 4.4mm;
+  height: 4.4mm;
+  border: 1px solid var(--line-color);
+  border-radius: 50%;
+}
+
+.bodycheck-note {
+  display: flex;
+  align-items: baseline;
+  gap: 2mm;
+  font-size: 12px;
+  color: var(--text-soft);
+}
+
+.bodycheck-note .fill-line {
+  flex: 1;
+  border-bottom: 1px solid var(--line-color);
+  height: 5mm;
+}
+
+/* --- 2) Today's Practice ---------------------------------------------- */
+.practice-body {
+  display: grid;
+  grid-template-columns: 1fr 30mm;
+  gap: 6mm;
+  align-items: center;
+}
+
+.practice-title-row {
+  display: flex;
+  align-items: baseline;
+  gap: 3mm;
+  margin-bottom: 2mm;
+}
+
+.practice-title-row h3 {
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--forest-green);
+}
+
+.practice-title-row .practice-duration {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  color: var(--muted-brown);
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  padding: 1mm 3mm;
+}
+
+.practice-desc {
+  font-size: 12.5px;
+  color: var(--text-soft);
+  margin-bottom: 2mm;
+}
+
+.practice-video-title {
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  color: var(--moss);
+}
+
+.practice-video-title::before {
+  content: "▸ ";
+}
+
+.qr-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5mm;
+}
+
+.qr-slot {
+  width: 24mm;
+  height: 24mm;
+  background: #fff;
+  border: 1px solid var(--hairline);
+  padding: 1mm;
+}
+
+.qr-slot svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.qr-caption {
+  font-family: var(--font-sans);
+  font-size: 8px;
+  letter-spacing: 0.5px;
+  color: var(--muted-brown);
+  text-align: center;
+}
+
+/* --- 3) Today's Reflection --------------------------------------------- */
+.reflection-prompt {
+  margin-bottom: 4mm;
+}
+
+.reflection-prompt:last-child {
+  margin-bottom: 0;
+}
+
+.reflection-prompt p {
+  font-size: 12.5px;
+  color: var(--text-dark);
+  margin-bottom: 2.5mm;
+}
+
+.write-lines {
+  display: flex;
+  flex-direction: column;
+}
+
+.write-line {
+  height: 6.4mm;
+  border-bottom: 1px solid var(--line-color);
+}
+
+/* --- 4) One Philosophy --------------------------------------------------- */
+.philosophy-block {
+  margin-top: auto;
+  background: var(--soft-beige);
+  border-radius: 3mm;
+  padding: 7mm 8mm;
+  text-align: center;
+}
+
+.philosophy-block .section-title {
+  justify-content: center;
+  color: var(--forest-green);
+  margin-bottom: 4mm;
+}
+
+.philosophy-quote {
+  font-style: italic;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--forest-green);
+  margin-bottom: 5mm;
+}
+
+.philosophy-question {
+  font-size: 11.5px;
+  color: var(--text-soft);
+  margin-bottom: 4mm;
+}
+
+.philosophy-block .write-line {
+  border-bottom-color: rgba(47, 74, 58, 0.32);
+  max-width: 130mm;
+  margin: 0 auto;
+}
+
+/* -------------------------------------------------------------------------
+   7. 마무리 페이지
+   ------------------------------------------------------------------------- */
+.closing-page .page-inner {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.closing-page .eyebrow {
+  font-family: var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 11px;
+  color: var(--muted-brown);
+  margin-bottom: 8mm;
+}
+
+.closing-page h2 {
+  font-size: 26px;
+  font-weight: 400;
+  color: var(--forest-green);
+  max-width: 130mm;
+  line-height: 1.5;
+  margin-bottom: 10mm;
+}
+
+.closing-page .closing-line {
+  width: 40px;
+  height: 1px;
+  background: var(--line-color);
+  margin: 0 auto 10mm;
+}
+
+.closing-page p.closing-note {
+  font-size: 13px;
+  color: var(--text-soft);
+  max-width: 110mm;
+}
+
+.closing-page .closing-mark {
+  margin-top: 16mm;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: var(--forest-green);
+}
+
+/* -------------------------------------------------------------------------
+   8. 모바일 / 작은 화면 미리보기
+   -------------------------------------------------------------------------
+   .page 자체는 항상 실제 인쇄 크기(mm)를 유지합니다. 화면이 좁을 때는
+   main.js가 wrapper에 transform:scale()을 적용해 화면 폭에 맞춰
+   축소해서 보여줍니다 (인쇄 결과물에는 영향 없음).
+   ------------------------------------------------------------------------- */
+.page-scale-wrap {
+  flex-shrink: 0;
+}
+
+@media (max-width: 720px) {
+  .page-stage {
+    padding: 20px 0 60px;
+    gap: 18px;
+  }
+
+  .toolbar {
+    padding: 10px 12px;
+  }
+
+  .toolbar .toolbar-title {
+    width: 100%;
+  }
+}
+
+/* -------------------------------------------------------------------------
+   9. 인쇄 규칙 — GoodNotes로 가져올 PDF는 브라우저의
+      "인쇄 → PDF로 저장"을 통해 만들어집니다.
+   -------------------------------------------------------------------------
+   ⚠️ A5로 전환할 경우 이 @page size 값도 위 :root 값과 함께 바꿔주세요.
+   예) @page { size: A5 portrait; margin: 0; }
+   ------------------------------------------------------------------------- */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  html,
+  body {
+    background: #fff;
+  }
+
+  .toolbar {
+    display: none;
+  }
+
+  .page-stage {
+    padding: 0;
+    gap: 0;
+  }
+
+  .page-scale-wrap {
+    transform: none !important;
+    width: auto !important;
+    height: auto !important;
+  }
+
+  .page {
+    box-shadow: none;
+    width: 100%;
+    height: 100vh;
+    page-break-after: always;
+    break-after: page;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .page:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+}

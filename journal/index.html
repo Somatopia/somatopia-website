@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Somatopia | 7-Day Body Journal</title>
+  <meta name="description" content="Somatopia 7일 디지털 저널 — GoodNotes용 PDF 미리보기" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- 화면 전용 툴바: 인쇄 시 자동으로 숨겨집니다 (css/style.css의 @media print 참고) -->
+  <div class="toolbar">
+    <span class="toolbar-title">Somatopia — 7-Day Body Journal</span>
+    <nav>
+      <a href="#cover">표지</a>
+      <a href="#howto">사용법</a>
+      <a href="#day-1">Day 1</a>
+      <a href="#day-2">Day 2</a>
+      <a href="#day-3">Day 3</a>
+      <a href="#day-4">Day 4</a>
+      <a href="#day-5">Day 5</a>
+      <a href="#day-6">Day 6</a>
+      <a href="#day-7">Day 7</a>
+      <a href="#closing">마무리</a>
+    </nav>
+    <button id="print-btn" class="print-btn" type="button">인쇄 / PDF로 저장</button>
+  </div>
+
+  <main class="page-stage">
+
+    <!-- ================= 표지 (Cover) ================= -->
+    <section class="page cover-page" id="cover">
+      <div class="page-inner">
+        <div class="cover-top">
+          <p class="eyebrow">Digital Journal</p>
+          <p class="cover-mark">SOMATOPIA</p>
+        </div>
+
+        <div class="cover-middle">
+          <h1>7일, 몸으로<br />돌아오는 시간</h1>
+          <p class="cover-en">7-Day Body Journal</p>
+          <div class="cover-divider"></div>
+          <p class="cover-sub">
+            매일 몸을 관찰하고, 짧게 움직이고,<br />
+            변화를 기록한 뒤 철학적인 질문으로 하루를 마무리합니다.
+          </p>
+        </div>
+
+        <div class="cover-bottom">
+          <p>GOODNOTES · TABLET · PRINT</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 사용법 (How to Use) ================= -->
+    <section class="page howto-page" id="howto">
+      <div class="page-inner">
+        <p class="eyebrow">How to Use</p>
+        <h2>이 저널을 사용하는 법</h2>
+        <p class="howto-intro">
+          하루 페이지는 네 가지 영역으로 이루어져 있습니다. 순서를 따라가며
+          몸을 관찰하고, 짧게 움직이고, 오늘을 기록해보세요.
+        </p>
+
+        <div class="howto-grid">
+          <div class="howto-card">
+            <p class="howto-num">01</p>
+            <h3>Body Check</h3>
+            <p>오늘 몸의 상태를 부위별로 가볍게 체크하고, 에너지와 긴장도를 살펴봅니다.</p>
+          </div>
+          <div class="howto-card">
+            <p class="howto-num">02</p>
+            <h3>Today's Practice</h3>
+            <p>짧은 실천 동작을 소개합니다. QR 코드를 스캔하면 함께 따라할 수 있는 영상으로 연결됩니다.</p>
+          </div>
+          <div class="howto-card">
+            <p class="howto-num">03</p>
+            <h3>Today's Reflection</h3>
+            <p>오늘 몸에서 느낀 것을 짧게 적어보는 시간입니다. 정답은 없습니다.</p>
+          </div>
+          <div class="howto-card">
+            <p class="howto-num">04</p>
+            <h3>One Philosophy</h3>
+            <p>하루를 마무리하는 짧은 문장과 질문입니다. 잠시 멈춰 생각해보세요.</p>
+          </div>
+        </div>
+
+        <p class="howto-note">
+          <strong>GoodNotes에서 사용하기</strong> — 이 저널을 PDF로 저장한 뒤,
+          GoodNotes 앱에서 &ldquo;가져오기 → 새 문서로 열기&rdquo;를 선택하면
+          펜 도구로 바로 필기할 수 있습니다. 각 날짜 페이지는 독립적으로
+          구성되어 있어, 필요한 날만 골라 출력해도 됩니다.
+        </p>
+      </div>
+    </section>
+
+    <!--
+      ================= Day 1 ~ Day 7 =================
+      아래 컨테이너는 비어 있습니다. js/data.js의 내용을 바탕으로
+      js/main.js가 실행 시점에 하루 페이지 7장을 자동으로 만들어
+      이 안에 넣습니다. 페이지 순서를 바꾸거나 날짜를 추가/삭제하려면
+      js/data.js의 JOURNAL_DATA.days 배열만 수정하면 됩니다.
+    -->
+    <div id="journal-pages"></div>
+
+    <!-- ================= 마무리 (Closing) ================= -->
+    <section class="page closing-page" id="closing">
+      <div class="page-inner">
+        <p class="eyebrow">Closing</p>
+        <h2>몸으로 돌아오는 것은,<br />삶으로 돌아오는 것입니다.</h2>
+        <div class="closing-line"></div>
+        <p class="closing-note">
+          7일은 끝이 아니라 시작입니다. 오늘 알아차린 감각과 리듬을
+          기억하며, 내일도 몸에게 한 번 더 인사를 건네보세요.
+        </p>
+        <p class="closing-mark">SOMATOPIA</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 스크립트 로드 순서가 중요합니다: QR 라이브러리 → 데이터 → 페이지 생성기 -->
+  <script src="js/qrcode-generator.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
